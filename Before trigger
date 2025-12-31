@@ -1,0 +1,48 @@
+     BEFORE Trigger
+
+A BEFORE trigger runs before the actual database operation happens.
+
+Uses:
+
+* To validate data before saving it
+
+* To modify values before they are inserted or updated
+
+* To prevent invalid operations
+
+ex:
+
+CREATE TRIGGER before_employee_insert
+BEFORE INSERT ON employee
+FOR EACH ROW
+BEGIN
+    IF NEW.salary < 0 THEN
+        SET NEW.salary = 0;
+    END IF;
+END;
+
+
+   AFTER Trigger
+
+An AFTER trigger runs after the database operation is completed.
+
+Uses:
+
+* To log changes
+
+* To update another table
+
+* To send notifications
+
+* To maintain audit records
+
+
+ex:
+
+CREATE TRIGGER after_employee_insert
+AFTER INSERT ON employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO employee_log(emp_id, action)
+    VALUES (NEW.emp_id, 'Employee Added');
+END;
